@@ -13,5 +13,8 @@
   "aliases": {
     "components": "@/components",
     "utils": "@/utilities"
+  },
+  "registries": {
+    "@assistant-ui": "https://r.assistant-ui.com/{name}.json"
   }
 }

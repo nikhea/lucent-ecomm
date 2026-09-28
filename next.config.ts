@@ -12,7 +12,7 @@ const NEXT_PUBLIC_SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://loc
 const nextConfig: NextConfig = {
   // @react-pdf/renderer must run unbundled in Node (uses Node APIs) —
   // this also keeps it out of serverless bundles' bundled code.
-  serverExternalPackages: ['@react-pdf/renderer'],
+  serverExternalPackages: ['@react-pdf/renderer', '@mastra/duckdb', '@duckdb/node-bindings', '@duckdb/node-api', 'duckdb'],
   sassOptions: {
     loadPaths: ['./node_modules/@payloadcms/ui/dist/scss/'],
   },

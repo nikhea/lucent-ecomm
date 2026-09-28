@@ -6,8 +6,8 @@ import { Header } from '@/components/Header'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { ensureStartsWith } from '@/utilities/ensureStartsWith'
 import { Providers } from '@/providers'
-import { InitTheme } from '@/providers/Theme/InitTheme'
 import { SiteChrome } from '@/components/SiteChrome'
+import { CustomerAssistant } from '@/components/assistant-ui/CustomerAssistant'
 import { Space_Grotesk, PT_Serif, Space_Mono } from 'next/font/google'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import React from 'react'
@@ -50,9 +50,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={[fontSans.variable, fontSerif.variable, fontMono.variable].filter(Boolean).join(' ')}
       lang="en"
       suppressHydrationWarning
+      data-theme="dark"
     >
       <head>
-        <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
@@ -65,6 +65,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <SiteChrome header={<Header />} footer={<Footer />}>
               {children}
             </SiteChrome>
+            <CustomerAssistant />
           </Providers>
         </NuqsAdapter>
       </body>
