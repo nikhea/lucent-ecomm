@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "esModuleInterop": true,
     "target": "es2022",
     "lib": ["dom", "dom.iterable", "esnext"],
@@ -10,6 +9,7 @@
     "strictNullChecks": true,
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "incremental": true,
     "jsx": "react-jsx",
     "module": "esnext",
@@ -26,6 +26,7 @@
       "@payload-config": ["./src/payload.config.ts"],
       "react": ["./node_modules/@types/react"],
       "@/*": ["./src/*"],
+      "src/*": ["./src/*"],
       "@/payload-types": ["./src/payload-types.ts"]
     }
   },

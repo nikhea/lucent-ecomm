@@ -121,12 +121,13 @@ export const createProductTool = createTool({
   requireApproval: true,
   execute: async (inputData: z.infer<typeof createInputSchema>) => {
     const payload = await getPayloadClient()
-    const doc = await payload.create({ collection: 'products', data: inputData })
+    const slug = inputData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    const doc = await payload.create({ collection: 'products', data: { ...inputData, slug }, draft: false })
     const product = serializeDoc(doc as Product)
     console.log('createProductTool.execute: product', product)
     return product
   },
-  toModelOutput: (output: Product) => toTextOutput({ id: output.id, ...summarizeProduct(output) }),
+  toModelOutput: (output: Product) => toTextOutput(summarizeProduct(output)),
 })
 
 export const updateProductTool = createTool({

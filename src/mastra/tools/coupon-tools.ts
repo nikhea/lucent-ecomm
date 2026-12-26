@@ -85,7 +85,16 @@ export const validateCouponTool = createTool({
     const coupon = res.docs[0] as Coupon | undefined
     if (!coupon) return { valid: false, reason: 'Coupon not found', coupon: null } satisfies ValidateResult
     const { validateCoupon } = await import('@/collections/Coupons')
-    const result = await validateCoupon(coupon, inputData.subtotal)
+    const result = await validateCoupon(
+      {
+        ...coupon,
+        isActive: coupon.isActive ?? false,
+        usedCount: coupon.usedCount ?? 0,
+        applicableProducts: coupon.applicableProducts ?? undefined,
+        applicableCategories: coupon.applicableCategories ?? undefined,
+      },
+      inputData.subtotal,
+    )
     return { valid: result === true, reason: result === true ? null : (result as string), coupon: serializeDoc(coupon) } satisfies ValidateResult
   },
   toModelOutput: (output: ValidateResult) =>

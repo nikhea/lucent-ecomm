@@ -1,4 +1,5 @@
 import { createTool } from '@mastra/core/tools'
+import type { Where } from 'payload'
 import { z } from 'zod'
 import type { Category, ShopCollection } from '@/payload-types'
 import { getPayloadClient, serializeDoc, type CountResult, type PaginatedDocs } from './payload-helpers'
@@ -83,7 +84,7 @@ export const listShopCollectionsTool = createTool({
   execute: async (inputData: z.infer<typeof listShopCollectionsInputSchema>) => {
     const payload = await getPayloadClient()
     const where: Record<string, unknown> = {}
-    const and: unknown[] = []
+    const and: Where[] = []
     if (inputData.status) and.push({ status: { equals: inputData.status } })
     if (inputData.search) and.push({ title: { contains: inputData.search } })
     const res = await payload.find({
