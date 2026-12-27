@@ -1,6 +1,6 @@
 import type { Access } from 'payload'
 
-import { checkRole } from '@/access/utilities'
+import { asUser, checkRole } from '@/access/utilities'
 
 /**
  * Atomic access checker that verifies if the user owns the document being accessed.
@@ -18,10 +18,11 @@ export const isDocumentOwner: Access = ({ req }) => {
   }
 
   // Authenticated user - return Where query to filter by customer
-  if (req.user?.id) {
+  const account = asUser(req.user)
+  if (account?.id) {
     return {
       customer: {
-        equals: req.user.id,
+        equals: account.id,
       },
     }
   }

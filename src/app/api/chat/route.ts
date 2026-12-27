@@ -57,16 +57,15 @@ export async function POST(req: Request) {
     } as never,
   )
 
-  const paramsWithMemory = {
-    ...body,
-    memory: { thread: threadId, resource: resourceId },
-    requestContext,
-  } as unknown as Parameters<typeof handleChatStream>[0]['params']
-
   const stream = await handleChatStream({
     mastra,
     agentId: 'customer-supervisor-agent',
-    params: paramsWithMemory,
+    version: 'v7',
+    params: {
+      ...body,
+      memory: { thread: threadId, resource: resourceId },
+      requestContext,
+    } as never,
   })
 
   return createUIMessageStreamResponse({ stream })

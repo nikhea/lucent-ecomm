@@ -73,9 +73,16 @@ export default function PaymentPage() {
                 },
                 rules: {
                   '.Label': { color: theme === 'dark' ? '#ffffff' : cssVariables.colors.base1000 },
-                  '.Input': { color: theme === 'dark' ? '#ffffff' : cssVariables.colors.base1000, backgroundColor: theme === 'dark' ? '#202a32' : cssVariables.colors.base0, borderColor: theme === 'dark' ? '#202a32' : undefined },
-                  '.Tab': { color: theme === 'dark' ? '#ffffff' : cssVariables.colors.base1000, backgroundColor: theme === 'dark' ? '#09131a' : undefined },
-                  '.Tab--selected': { backgroundColor: theme === 'dark' ? '#202a32' : undefined },
+                  '.Input': {
+                    color: theme === 'dark' ? '#ffffff' : cssVariables.colors.base1000,
+                    backgroundColor: theme === 'dark' ? '#202a32' : cssVariables.colors.base0,
+                    ...(theme === 'dark' ? { borderColor: '#202a32' } : {}),
+                  },
+                  '.Tab': {
+                    color: theme === 'dark' ? '#ffffff' : cssVariables.colors.base1000,
+                    ...(theme === 'dark' ? { backgroundColor: '#09131a' } : {}),
+                  },
+                  '.Tab--selected': theme === 'dark' ? { backgroundColor: '#202a32' } : {},
                   '.Text': { color: theme === 'dark' ? '#ffffff' : cssVariables.colors.base1000 },
                 },
               },

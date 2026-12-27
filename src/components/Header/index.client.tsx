@@ -79,7 +79,9 @@ export function HeaderClient({ header, categories, collections, newArrivalProduc
 
         <div className="flex items-center gap-3 flex-1 max-w-[380px] mx-4 hidden md:flex">
           <div className="relative w-full">
-            <Search className="w-full" />
+            <Suspense fallback={null}>
+              <Search className="w-full" />
+            </Suspense>
           </div>
         </div>
 
@@ -97,7 +99,9 @@ export function HeaderClient({ header, categories, collections, newArrivalProduc
         </div>
       </nav>
       <div className="md:hidden px-4 pb-3">
-        <Search />
+        <Suspense fallback={null}>
+          <Search />
+        </Suspense>
       </div>
     </div>
   )

@@ -1,16 +1,17 @@
 import type { Access } from 'payload'
 
-import { checkRole } from '@/access/utilities'
+import { asUser, checkRole } from '@/access/utilities'
 
 export const adminOrCustomerOwner: Access = ({ req: { user } }) => {
   if (user && checkRole(['admin'], user)) {
     return true
   }
 
-  if (user?.id) {
+  const account = asUser(user)
+  if (account?.id) {
     return {
       customer: {
-        equals: user.id,
+        equals: account.id,
       },
     }
   }

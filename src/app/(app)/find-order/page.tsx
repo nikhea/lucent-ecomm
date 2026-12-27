@@ -6,6 +6,7 @@ import { FindOrderForm } from '@/components/forms/FindOrderForm'
 import { getPayload } from 'payload'
 import { headers as getHeaders } from 'next/headers.js'
 import configPromise from '@payload-config'
+import { asUser } from '@/access/utilities'
 
 export default async function FindOrderPage() {
   const headers = await getHeaders()
@@ -14,7 +15,7 @@ export default async function FindOrderPage() {
 
   return (
     <div className="container py-16">
-      <FindOrderForm initialEmail={user?.email} />
+      <FindOrderForm initialEmail={asUser(user)?.email} />
     </div>
   )
 }

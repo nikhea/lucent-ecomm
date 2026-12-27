@@ -22,22 +22,29 @@ const trunc = (v: unknown, max = 4000) => {
   return s.length > max ? s.slice(0, max) + '\n...[truncated]' : s
 }
 
-async function testTool(group: string, tool: { id: string; description: string; execute: (i: unknown) => Promise<unknown>; toModelOutput?: (o: unknown) => unknown }, input: unknown) {
+async function testTool(group: string, tool: unknown, input: unknown) {
+  const t = tool as {
+    id: string
+    description: string
+    execute?: (...args: any[]) => Promise<unknown>
+    toModelOutput?: (...args: any[]) => unknown
+  }
   const start = Date.now()
   try {
-    const raw = await tool.execute(input as never)
+    if (!t.execute) throw new Error(`Tool ${t.id} has no execute function`)
+    const raw = await t.execute(input)
     let model: unknown = null
     try {
-      model = tool.toModelOutput ? tool.toModelOutput(raw as never) : null
+      model = t.toModelOutput ? t.toModelOutput(raw) : null
     } catch (e) {
       model = { toModelOutputError: String(e) }
     }
-    results.push({ toolId: tool.id, group, input, raw, model, error: null, ms: Date.now() - start })
-    console.log(`✅ ${group}/${tool.id} ${Date.now() - start}ms`)
+    results.push({ toolId: t.id, group, input, raw, model, error: null, ms: Date.now() - start })
+    console.log(`✅ ${group}/${t.id} ${Date.now() - start}ms`)
   } catch (e) {
     const msg = e instanceof Error ? e.message + '\n' + (e.stack ?? '') : String(e)
-    results.push({ toolId: tool.id, group, input, raw: null, model: null, error: msg.slice(0, 2000), ms: Date.now() - start })
-    console.log(`❌ ${group}/${tool.id} ${msg.slice(0, 300)}`)
+    results.push({ toolId: t.id, group, input, raw: null, model: null, error: msg.slice(0, 2000), ms: Date.now() - start })
+    console.log(`❌ ${group}/${t.id} ${msg.slice(0, 300)}`)
   }
 }
 

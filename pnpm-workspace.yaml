@@ -1,8 +1,9 @@
+minimumReleaseAge: 0
 allowBuilds:
-  '@vercel/git-hooks': set this to true or false
-  esbuild: set this to true or false
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
+  '@vercel/git-hooks': false
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
 minimumReleaseAgeExclude:
   - '@payloadcms/admin-bar@3.89.0'
   - '@payloadcms/db-mongodb@3.89.0'

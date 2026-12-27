@@ -1,6 +1,6 @@
 import type { Access } from 'payload'
 
-import { checkRole } from '@/access/utilities'
+import { asUser, checkRole } from '@/access/utilities'
 
 /**
  * The ID of the document matches that of the user or the user is an admin.
@@ -13,10 +13,13 @@ export const adminOrSelf: Access = ({ req: { user } }) => {
       return true
     }
 
-    return {
-      id: {
-        equals: user.id,
-      },
+    const account = asUser(user)
+    if (account) {
+      return {
+        id: {
+          equals: account.id,
+        },
+      }
     }
   }
 

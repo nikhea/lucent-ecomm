@@ -3,12 +3,38 @@ import type { Footer } from '@/payload-types'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import Link from 'next/link'
 import React from 'react'
-import { ShoppingBag, Facebook, Twitter, Instagram } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import { CMSLink } from '@/components/Link'
 import { Newsletter } from './Newsletter'
 
+function Facebook({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12Z" />
+    </svg>
+  )
+}
+
+function Twitter({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.23l-4.88-6.38L6.4 22H3.3l7.24-8.28L2.5 2h6.39l4.41 5.84L18.9 2Zm-1.1 18h1.72L7.4 3.93H5.55L17.8 20Z" />
+    </svg>
+  )
+}
+
+function Instagram({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
 export async function Footer() {
-  const footer: Footer = await getCachedGlobal('footer', 1)()
+  const footer = (await getCachedGlobal('footer', 1)()) as Footer
 
   const rawBrand = (footer as any).brandName || 'LUCENT'
   const brandName = typeof rawBrand === 'string' ? rawBrand.replaceAll('EcommerceKit', 'LUCENT') : rawBrand
